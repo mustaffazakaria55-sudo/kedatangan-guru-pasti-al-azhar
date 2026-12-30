@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#B35657">
+<title>Kedatangan Guru PASTI Al Azhar</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <button id="tema" type="button">Mod gelap</button>
+  <img id="logo" src="logo.png" width="320" height="320" alt="Logo PASTI, Pusat Asuhan Tunas Islam">
+  <h1>Kedatangan Guru<br>PASTI Al Azhar</h1>
+  <div id="jam">--:--</div>
+  <div id="hari"></div>
+</header>
+<main>
+  <section id="pasang">
+    <button id="butangPasang" type="button">📲 Pasang aplikasi di telefon</button>
+    <p id="caraPasang" aria-live="polite" hidden></p>
+  </section>
+  <section id="lokasi" class="status" aria-live="polite">
+    <p id="lokasiTeks">Sedang mencari lokasi anda…</p>
+    <button id="semak" type="button">Semak lokasi semula</button>
+  </section>
+  <form id="borang">
+    <fieldset id="medan" disabled>
+      <label for="nama">1. Pilih nama</label>
+      <select id="nama" required>
+        <option value="">Pilih nama cikgu</option>
+        <option>Cikgu Azlin</option><option>Cikgu Nurul</option><option>Cikgu Paizah</option>
+        <option>Cikgu Nadiah</option><option>Cikgu Hasliza</option><option>Cikgu Hidayah</option>
+      </select>
+      <p class="tajuk">2. Pilih sesi</p>
+      <div class="sesi">
+        <label><input type="radio" name="sesi" value="Pagi" required><span>Pagi</span></label>
+        <label><input type="radio" name="sesi" value="SMART PASTI"><span>SMART PASTI</span></label>
+      </div>
+      <p id="info"></p>
+      <button id="hantar" type="submit">Hantar Waktu Masuk</button>
+    </fieldset>
+  </form>
+  <section id="hasil" hidden>
+    <h2>Langkah terakhir: hantar ke WhatsApp</h2>
+    <pre id="mesej"></pre>
+    <button id="keGroup" class="utama" type="button">Salin dan buka kumpulan</button>
+    <p>Di dalam kumpulan, tekan lama ruang mesej, pilih <b>Tampal</b>, kemudian hantar.</p>
+    <a id="kongsi" class="kedua" target="_blank" rel="noopener">Cara lain: pilih kumpulan dalam WhatsApp</a>
+  </section>
+  <section class="peringatan">
+    <button id="notif" type="button" class="kedua">Hidupkan notifikasi peringatan</button>
+    <button id="kalendar" type="button" class="kedua">Simpan peringatan dalam kalendar telefon</button>
+    <p id="nota" aria-live="polite"></p>
+  </section>
+</main>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
