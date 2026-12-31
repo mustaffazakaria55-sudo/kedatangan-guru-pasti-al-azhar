@@ -33,3 +33,22 @@ pre{font:inherit;white-space:pre-wrap;background:var(--kad);border-left:6px soli
 #logo{display:block;margin:.6rem auto 0;width:8rem;height:8rem;padding:.25rem;background:#fff;border-radius:50%}
 #pasang{margin-bottom:1rem}
 #butangPasang{background:var(--pucat);color:#14201a;border:2px solid var(--hijau)}
+#rekod{margin-top:1.5rem;border-top:2px solid var(--pucat);padding-top:.5rem}
+.gulung{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.85rem;font-variant-numeric:tabular-nums}
+th,td{border:1px solid var(--muda);padding:.4rem;text-align:left;white-space:nowrap}
+th{background:var(--pucat);color:#14201a}
+button:disabled{opacity:.45;cursor:not-allowed}
+.cetak-sahaja{display:none}
+@media print{
+  @page{size:A4;margin:12mm}
+  html{font-size:14px}
+  :root,:root[data-tema=gelap]{--bg:#fff;--kad:#fff;--teks:#000;color-scheme:light}
+  header,main>:not(#rekod),#rekod label,#tapis,#cetak,.bukan-cetak{display:none!important}
+  main{max-width:none;padding:0}
+  #rekod{margin:0;border:0}
+  .cetak-sahaja{display:block}
+  .gulung{overflow:visible}
+  th{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  tr{break-inside:avoid}
+}
