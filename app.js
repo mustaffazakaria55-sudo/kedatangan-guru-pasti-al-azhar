@@ -7,6 +7,9 @@ const GROUP = CONFIG.group;
 const PERINGATAN = { 'Pagi': 12, 'SMART PASTI': 17 };
 const KUNCI = 'pasti-rekod';
 
+const SEJARAH = 'pasti-sejarah';
+const SIMPAN_HARI = 31; // tempoh simpanan rekod bulanan
+
 const $ = id => document.getElementById(id);
 let dibenarkan = false, posisi = null, watch = null;
 
@@ -23,6 +26,47 @@ function bersihkan() {
   const data = baca();
   for (const k in data) if (data[k].ts < had.getTime()) delete data[k];
   simpan(data);
+}
+
+// ===== REKOD BULANAN (dalam telefon ini sahaja) =====
+function bacaSejarah() {
+  const had = new Date();
+  had.setHours(0, 0, 0, 0);
+  had.setDate(had.getDate() - (SIMPAN_HARI - 1));
+  let data;
+  try { data = JSON.parse(localStorage.getItem(SEJARAH)) || {}; } catch { return {}; }
+  let dibuang = false;
+  for (const k in data) if (data[k].ts < had.getTime()) { delete data[k]; dibuang = true; }
+  if (dibuang) tulisSejarah(data);
+  return data;
+}
+function tulisSejarah(d) {
+  try { localStorage.setItem(SEJARAH, JSON.stringify(d)); return true; } catch { return false; }
+}
+function rekodSejarah(nama, sesi, r) {
+  const data = bacaSejarah(), d = new Date(r.ts);
+  const hari = `${d.getFullYear()}-${dua(d.getMonth() + 1)}-${dua(d.getDate())}`;
+  data[`${hari}|${nama}|${sesi}`] = { nama, sesi, masuk: r.masuk, keluar: r.keluar, ts: r.ts };
+  return tulisSejarah(data);
+}
+function paparSejarah() {
+  const tapis = $('tapis').value;
+  const senarai = Object.values(bacaSejarah())
+    .filter(r => !tapis || r.nama === tapis)
+    .sort((a, b) => a.ts - b.ts);
+  const badan = $('badan');
+  badan.textContent = '';
+  for (const r of senarai) {
+    const d = new Date(r.ts), baris = badan.insertRow();
+    for (const v of [`${dua(d.getDate())}/${dua(d.getMonth() + 1)}/${d.getFullYear()}`, r.nama, r.sesi, r.masuk, r.keluar || '-']) {
+      baris.insertCell().textContent = v;
+    }
+  }
+  $('jadual').hidden = !senarai.length;
+  $('cetak').disabled = !senarai.length;
+  $('ringkasan').textContent = senarai.length
+    ? `${senarai.length} rekod, ${tapis || 'semua cikgu'}, ${SIMPAN_HARI} hari terakhir.`
+    : 'Belum ada rekod. Rekod muncul selepas waktu masuk dihantar.';
 }
 
 // ===== LOKASI =====
@@ -95,6 +139,8 @@ $('borang').addEventListener('submit', e => {
   data[k] = r;
   if (!simpan(data)) $('nota').textContent = 'Amaran: data tidak dapat disimpan. Jangan guna mod peribadi (incognito).';
   const teks = templat(nama, sesi, r);
+  if (!rekodSejarah(nama, sesi, r)) $('nota').textContent = 'Amaran: rekod bulanan tidak dapat disimpan.';
+  paparSejarah();
   $('mesej').textContent = teks;
   $('kongsi').href = 'https://wa.me/?text=' + encodeURIComponent(teks);
   kemasButang();
@@ -106,6 +152,24 @@ $('keGroup').onclick = () => {
     .catch(() => { $('nota').textContent = 'Gagal menyalin. Guna "Cara lain" di bawah.'; });
   window.open(GROUP, '_blank', 'noopener');
 };
+
+// ===== CETAK / PDF =====
+// salin pilihan nama daripada borang supaya senarai cikgu diubah di satu tempat sahaja
+for (const o of $('nama').options) if (o.value) $('tapis').add(new Option(o.value));
+$('tapis').onchange = paparSejarah;
+$('cetak').onclick = () => {
+  paparSejarah();
+  const tajuk = document.title, d = new Date();
+  // tajuk halaman menjadi nama fail PDF
+  document.title = `Rekod PASTI ${$('tapis').value || 'semua'} ${dua(d.getDate())}-${dua(d.getMonth() + 1)}-${d.getFullYear()}`;
+  addEventListener('afterprint', () => { document.title = tajuk; }, { once: true });
+  window.print();
+};
+// simpan rekod hari ini yang dibuat sebelum ciri ini ditambah
+bersihkan();
+for (const [k, r] of Object.entries(baca())) rekodSejarah(...k.split('|'), r);
+navigator.storage?.persist?.();
+paparSejarah();
 
 // ===== PERINGATAN =====
 async function semakPeringatan() {
@@ -159,7 +223,7 @@ function detik() {
 }
 detik(); setInterval(detik, 1000);
 setInterval(() => { kemasButang(); semakPeringatan(); }, 30000);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) { kemasButang(); mulaLokasi(); semakPeringatan(); } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { paparSejarah(); kemasButang(); mulaLokasi(); semakPeringatan(); } });
 $('semak').onclick = mulaLokasi;
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 kemasButang(); mulaLokasi(); semakPeringatan();
