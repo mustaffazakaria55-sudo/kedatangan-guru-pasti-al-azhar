@@ -6,6 +6,7 @@ PWA untuk guru rekod waktu masuk dan keluar, kemudian hantar mesej ke kumpulan W
 - Borang hanya dibuka dalam lingkungan 30 m dari PASTI (ralat GPS maksimum 50 m)
 - Sesi Pagi dan SMART PASTI
 - Salin mesej dan buka kumpulan WhatsApp
+- Rekod 31 hari disimpan dalam telefon, boleh dicetak atau disimpan sebagai PDF
 - Peringatan clock out (notifikasi atau kalendar telefon)
 - Mod gelap, boleh dipasang di telefon, cache untuk kegunaan luar talian
 
@@ -44,4 +45,4 @@ Selepas menukar fail atau tetapan, naikkan versi `CACHE` dalam `sw.js`.
 ## Nota keselamatan
 - `.env` tidak dimasukkan ke Git, tetapi nilainya **tetap boleh dilihat** oleh sesiapa yang membuka laman ini (melalui `config.js`).
 - Semakan lokasi dibuat di telefon, jadi ia boleh dipintas. Jangan anggap ia bukti kehadiran yang kukuh.
-- Rekod disimpan dalam telefon sahaja dan dibuang selepas pukul 8 malam.
+- Rekod disimpan dalam telefon sahaja. Status borang harian dikosongkan selepas pukul 8 malam; rekod bulanan dibuang selepas 31 hari.
