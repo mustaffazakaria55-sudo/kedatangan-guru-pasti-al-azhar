@@ -5,7 +5,8 @@ PWA untuk guru rekod waktu masuk dan keluar, kemudian hantar mesej ke kumpulan W
 ## Ciri-ciri
 - Borang hanya dibuka dalam lingkungan 30 m dari PASTI (ralat GPS maksimum 50 m)
 - Sesi Pagi dan SMART PASTI
-- Salin mesej dan buka kumpulan WhatsApp
+- Terus buka WhatsApp dengan mesej siap diisi (cikgu pilih kumpulan dan tekan hantar)
+- Borang cuti (Tahunan, Sakit, Kecemasan, Bersalin) tanpa semakan lokasi; direkod dalam jadual yang sama
 - Rekod 31 hari disimpan dalam telefon, boleh dicetak atau disimpan sebagai PDF
 - Peringatan clock out (notifikasi atau kalendar telefon)
 - Mod gelap, boleh dipasang di telefon, cache untuk kegunaan luar talian
@@ -17,7 +18,6 @@ Salin `.env.example` kepada `.env`, kemudian isi nilai sebenar:
 |---|---|
 | `SEKOLAH_LAT` | Latitud PASTI |
 | `SEKOLAH_LNG` | Longitud PASTI |
-| `WHATSAPP_GROUP` | Link jemputan kumpulan WhatsApp |
 
 `RADIUS`, `KETEPATAN_MAKS` dan masa `PERINGATAN` diubah di bahagian atas `app.js`.
 Senarai nama cikgu diubah dalam `index.html`.
@@ -35,14 +35,14 @@ Jangan buka `index.html` terus: `config.js` hanya wujud dalam `dist/`.
 ## Deploy ke Netlify
 1. Push kod ke GitHub.
 2. Di Netlify, import repositori itu.
-3. Tambah tiga nilai di atas dalam **Environment variables**.
+3. Tambah dua nilai di atas dalam **Environment variables**.
 4. Deploy. `netlify.toml` akan menjalankan `node build.js` dan menerbitkan `dist/`.
 
 Jika guna cara seret dan lepas, jalankan `node build.js` dahulu dan muat naik folder `dist/` sahaja.
 
-Selepas menukar fail atau tetapan, naikkan versi `CACHE` dalam `sw.js`.
+Versi cache dijana secara automatik oleh `build.js`.
 
 ## Nota keselamatan
 - `.env` tidak dimasukkan ke Git, tetapi nilainya **tetap boleh dilihat** oleh sesiapa yang membuka laman ini (melalui `config.js`).
 - Semakan lokasi dibuat di telefon, jadi ia boleh dipintas. Jangan anggap ia bukti kehadiran yang kukuh.
-- Rekod disimpan dalam telefon sahaja. Status borang harian dikosongkan selepas pukul 8 malam; rekod bulanan dibuang selepas 31 hari.
+- Rekod disimpan dalam telefon sahaja. Status borang harian bermula semula selepas tengah malam; rekod bulanan dibuang selepas 31 hari.
