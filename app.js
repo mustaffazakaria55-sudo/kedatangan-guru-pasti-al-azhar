@@ -266,7 +266,13 @@ detik(); setInterval(detik, 1000);
 setInterval(() => { kemasButang(); semakPeringatan(); }, 30000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { paparSejarah(); kemasButang(); mulaLokasi(); semakPeringatan(); } });
 $('semak').onclick = mulaLokasi;
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+if ('serviceWorker' in navigator) {
+  const adaVersiLama = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js').then(reg => {
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) reg.update(); });
+  });
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (adaVersiLama) location.reload(); });
+}
 kemasButang(); mulaLokasi(); semakPeringatan();
 
 // ===== PASANG APLIKASI =====
